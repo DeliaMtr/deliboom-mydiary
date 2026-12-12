@@ -40,12 +40,21 @@
         </div>
         </div>   
 
-        <div class="navbar-search-wrapper">
-            <input type="text" class="navbar-search-input" placeholder="Search diary..." id="main-search">
-            <button class="navbar-search-btn" aria-label="Search">
+       
+        <form action="{{ route('admin.diary.search') }}" method="GET" class="navbar-search-wrapper">
+            <input
+                type="text"
+                name="search"
+                class="navbar-search-input"
+                placeholder="Search diary..."
+                id="main-search"
+            >
+
+            <button type="submit" class="navbar-search-btn" aria-label="Search">
                 <i class="bi bi-search"></i>
             </button>
-        </div>
+        </form>
+
 
         <div class="navbar-actions">
 

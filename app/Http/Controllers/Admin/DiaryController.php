@@ -10,13 +10,31 @@ use Illuminate\Support\Facades\Storage;
 
 class DiaryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $keyword = $request->search;
+
         $diary = Diary::with('kategori')
+            ->when($keyword, function ($query) use ($keyword) {
+                $query->where(function ($query) use ($keyword) {
+                    $query->where('judul', 'like', "%{$keyword}%")
+                        ->orWhere('deskripsi', 'like', "%{$keyword}%")
+                        ->orWhereHas('kategori', function ($kategori) use ($keyword) {
+                            $kategori->where('nama_kategori', 'like', "%{$keyword}%");
+                        });
+                });
+            })
             ->orderBy('judul')
             ->get();
 
-        return view('admin.data-diary', compact('diary'));
+        return view('admin.data-diary', compact('diary', 'keyword'));
+    }
+
+    public function search(Request $request)
+    {
+        return redirect()->route('admin.data-diary', [
+            'search' => $request->search
+        ]);
     }
 
     public function create()

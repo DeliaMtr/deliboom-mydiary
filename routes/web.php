@@ -50,6 +50,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/data-diary/create', [DiaryController::class, 'create'])
         ->name('admin.diary.create');
 
+    Route::get('/admin/search-diary', [DiaryController::class, 'search'])
+    ->name('admin.diary.search');
+
     // TAMBAHKAN ROUTE INI
     Route::post('/admin/data-diary', [DiaryController::class, 'store'])
         ->name('admin.diary.store');

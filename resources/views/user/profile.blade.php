@@ -44,7 +44,7 @@
                     <div class="col-lg-4 col-md-6 mb-4">
                         <div class="single-blog">
 
-                            <img src="{{ asset($like->diary->foto) }}"
+                            <img src="{{ asset('storage/' . $like->diary->foto) }}"
                                  class="img-fluid"
                                  alt="{{ $like->diary->judul }}">
 

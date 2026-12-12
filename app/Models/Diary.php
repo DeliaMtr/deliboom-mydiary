@@ -16,7 +16,7 @@ class Diary extends Model
         'kategori_id',
         'judul',
         'deskripsi',
-        'kategori',
+        'tanggal',
         'foto',
     ];
  

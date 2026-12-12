@@ -6,11 +6,31 @@
 @section('content')
 @include('admin.alert')
  
-  <div class="d-flex justify-content-end mb-3">
+  
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+    <form action="{{ route('admin.data-diary') }}" method="GET" class="d-flex gap-2">
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder="Cari judul, deskripsi, atau kategori..."
+            value="{{ $keyword ?? '' }}"
+        >
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-search"></i> Search
+        </button>
+        @if(!empty($keyword))
+            <a href="{{ route('admin.data-diary') }}" class="btn btn-secondary">
+                Reset
+            </a>
+        @endif
+    </form>
     <a href="{{ route('admin.diary.create') }}" class="btn-custom btn-custom-primary">
-      <i class="bi bi-plus-lg"></i> Tambah Diary
+        <i class="bi bi-plus-lg"></i> Tambah Diary
     </a>
-  </div>
+</div>
+
  
   <div class="table-card-custom">
     <div class="table-responsive">
