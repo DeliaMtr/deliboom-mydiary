@@ -2,12 +2,17 @@
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Diary;
+use App\Models\Kategori;
+use App\Models\Like;
 
 class HomeController extends Controller
 {
     public function beranda()
     {
-        return view('user.beranda');
+        $totalDiary = Diary::count();
+        $totalKategori = Kategori::count();
+        $momenTersimpan = Like::where('user_id', auth()->id())->count();
+        return view('user.beranda', compact('totalDiary', 'totalKategori', 'momenTersimpan'));
     }
 
     public function explore()

@@ -28,21 +28,21 @@
 					<div class="col-lg-3 col-sm-6 col-xs-12">
 						<div class="single-counter">
 							<span class="ti-folder sc_one"></span>
-							<h2 class="counter-num">0</h2>
+							<h2 class="counter-num">{{ $totalDiary }}</h2>
 							<p>Total Diary</p>
 						</div>							
 					</div>
 					<div class="col-lg-3 col-sm-6 col-xs-12">
 						<div class="single-counter">
 							<span class="ti-medall-alt sc_two"></span>
-							<h2 class="counter-num">0</h2>
+							<h2 class="counter-num">{{ $totalKategori }}</h2>
 							<p>Kategori Diary</p>
 						</div>
 					</div><!-- END COL -->
 					<div class="col-lg-3 col-sm-6 col-xs-12">
 						<div class="single-counter">
 							<span class="ti-id-badge sc_three"></span>
-							<h2 class="counter-num">0</h2>
+							<h2 class="counter-num">{{ $momenTersimpan }}</h2>
 							<p>Momen Tersimpan</p>
 						</div>
 					</div><!-- END COL -->
