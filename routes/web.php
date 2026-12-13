@@ -41,6 +41,7 @@ Route::middleware('auth')->group(function () {
 // HALAMAN ADMIN (WAJIB LOGIN)
 Route::middleware('auth')->group(function () {
 
+    // Menampilkan atau mengambil data
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])
         ->name('admin.dashboard');
 
@@ -53,7 +54,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/search-diary', [DiaryController::class, 'search'])
     ->name('admin.diary.search');
 
-    // TAMBAHKAN ROUTE INI
+    // Mengirim atau menyimpan data baru
     Route::post('/admin/data-diary', [DiaryController::class, 'store'])
         ->name('admin.diary.store');
     
@@ -63,9 +64,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/data-diary/{diary}/edit', [DiaryController::class, 'edit'])
         ->name('admin.diary.edit');
 
+    // Memperbarui data
     Route::put('/admin/data-diary/{diary}', [DiaryController::class, 'update'])
         ->name('admin.diary.update');
-
+   
+        // Hapus data
     Route::delete('/admin/data-diary/{diary}', [DiaryController::class, 'destroy'])
         ->name('admin.diary.destroy');
 

@@ -63,6 +63,7 @@
                         </a>
                     </div>
 
+                    <!-- Mengatur tombol berdasarkan status login -->
                     <div class="dbo-account-menu">
                         @guest
                             <a href="{{ route('login') }}" class="header-btn">Login</a>
@@ -76,6 +77,7 @@
                                 Logout
                             </a>
 
+                            <!-- Form logout -->
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                                 @csrf
                             </form>

@@ -14,6 +14,7 @@
 
 <body>
 
+    <!-- Navbar  -->
     <nav class="navbar d-flex justify-content-between align-items-center">
         <div class="brand">
             <img src="{{ asset('assetsAdmin/images/logo.png') }}"
@@ -21,6 +22,7 @@
             class="logo-deliboom">
         </div>
 
+        <!-- Mengarah ke halaman login dan register -->
         <div class="auth-buttons">
             <a href="{{ route('login') }}" class="btn-login">Login</a>
             <a href="{{ route('register') }}" class="btn-register">Register</a>

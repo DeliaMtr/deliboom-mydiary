@@ -7,6 +7,7 @@ use App\Models\Like;
 
 class HomeController extends Controller
 {
+    // Fungsi beranda
     public function beranda()
     {
         $totalDiary = Diary::count();
@@ -16,6 +17,7 @@ class HomeController extends Controller
     }
 
     public function explore()
+    // Mengirim data ke view
     {
         $diaries = Diary::withCount('likes')->with(['likes' => function ($query) {$query->where('user_id', auth()->id());}])->get();
         return view('user.explore', compact('diaries'));

@@ -1,3 +1,4 @@
+<!-- Memanggil layout khusus halaman tamu/pengunjung -->
 <x-guest-layout>
     <div class="text-center mb-4">
         <h2 style="color: #8054a6; font-weight: bold;">DeliBoOm</h2>
@@ -10,6 +11,7 @@
             <strong>Login sebagai:</strong>
         </div>
 
+        <!-- Tombol untuk memilih login sebagai Admin -->
         <div class="flex gap-3">
             <button type="button" id="adminButton"
                 onclick="pilihLogin('admin')"
@@ -18,6 +20,7 @@
                 Admin
             </button>
 
+            <!-- Tombol untuk memilih login sebagai Admin -->
             <button type="button" id="userButton"
                 onclick="pilihLogin('user')"
                 class="w-1/2 py-3 rounded-lg border"
@@ -35,9 +38,11 @@
 
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+    <!-- Untuk mengirimkan data login -->
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
+        <!-- Kolom email -->
         <div>
             <x-input-label for="email" :value="__('Email')" />
             <x-text-input id="email"
@@ -50,6 +55,7 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
+        <!-- Kolom password -->
         <div class="mt-4">
             <x-input-label for="password" :value="__('Password')" />
             <x-text-input id="password"
@@ -61,6 +67,7 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
+        <!-- Membuat checkbox untuk pilihan mengingat sesi login -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
                 <input id="remember_me" type="checkbox"
@@ -73,6 +80,7 @@
             </label>
         </div>
 
+        <!-- Tombol login -->
         <div class="mt-4">
             <x-primary-button class="w-full justify-center"
                 style="background-color: #8054a6;">
@@ -81,6 +89,7 @@
         </div>
     </form>
 
+    <!-- Mengarah ke route register -->
     <div class="text-center mt-4">
         <p>Belum punya akun?
             <a href="{{ route('register') }}" style="color: #8054a6;">
@@ -89,6 +98,7 @@
         </p>
     </div>
 
+    <!-- JS untuk pilihan admin/user -->
     <script>
         function pilihLogin(role) {
             const adminButton = document.getElementById('adminButton');

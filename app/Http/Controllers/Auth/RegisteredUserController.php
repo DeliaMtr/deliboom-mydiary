@@ -15,27 +15,24 @@ use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
-    /**
-     * Display the registration view.
-     */
+
+    // Menampilkan halaman registrasi.
     public function create(): View
     {
         return view('auth.register');
     }
 
-    /**
-     * Handle an incoming registration request.
-     *
-     * @throws ValidationException
-     */
+    // Memproses data pendaftaran akun.
     public function store(Request $request): RedirectResponse
     {
+        // Memvalidasi data
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        // Menyimpan akun ke database
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -43,10 +40,13 @@ class RegisteredUserController extends Controller
             'role' => 'user',
         ]);
         
+        // Menjalankan event Registered
         event(new Registered($user));
 
+        // Login otomatis
         Auth::login($user);
 
+        // Mengarahkan pengguna ke beranda
         return redirect(route('user.beranda', absolute: false));
     }
 }

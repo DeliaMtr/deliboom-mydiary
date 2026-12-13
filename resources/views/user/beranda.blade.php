@@ -11,10 +11,7 @@
 						<p>Setiap perjalanan punya cerita. Abadikan momen, simpan kenangan, dan temukan kembali kisah indah dari setiap tempat yang pernah kamu kunjungi.</p>
 					</div>				
 				  </div><!--- END COL -->
-				  <div class="col-lg-6 col-sm-12 col-xs-12">
-					<div class="hero-text-img">
-						<img src="{{ asset('assetsUser/img/home-img2.png') }}" class="img-fluid" alt="" />
-					</div>					
+				  <div class="col-lg-6 col-sm-12 col-xs-12">				
 				  </div><!--- END COL -->						  
 				</div><!--- END ROW -->
 			</div><!--- END CONTAINER -->

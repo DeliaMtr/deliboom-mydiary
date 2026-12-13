@@ -11,17 +11,14 @@ use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
-    /**
-     * Display the login view.
-     */
+
+    // Menampiolkan halaman login 
     public function create(): View
     {
         return view('auth.login');
     }
 
-    /**
-     * Handle an incoming authentication request.
-     */
+    //  Memproses login dan mengarahkan pengguna sesuai role akun.
     public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
@@ -32,9 +29,7 @@ class AuthenticatedSessionController extends Controller
        return redirect()->route('user.beranda');
     }
 
-    /**
-     * Destroy an authenticated session.
-     */
+    // Logout pengguna dan kembali ke halaman utma
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
