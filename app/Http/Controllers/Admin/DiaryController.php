@@ -52,7 +52,7 @@ class DiaryController extends Controller
             'judul' => 'required|string|max:150',
             'deskripsi' => 'required|string|max:255',
             'tanggal' => 'required|date',
-            'foto' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'foto' => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
         ]);
 
         $data['foto'] = $request->file('foto')->store('diary', 'public');
