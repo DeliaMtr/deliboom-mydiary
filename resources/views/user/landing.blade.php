@@ -8,12 +8,9 @@
      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
      <link rel="stylesheet" href="{{ asset('assetsUser/css/style.css') }}">
      <link rel="stylesheet" href="{{ asset('assetsUser/css/main.css') }}">
-     
-    
 </head>
 
 <body>
-
     <!-- Navbar  -->
     <nav class="navbar d-flex justify-content-between align-items-center">
         <div class="brand">
@@ -31,13 +28,11 @@
 
     <section class="hero">
         <h1>Every Journey Has a Story</h1>
-
         <p>
             Simpan setiap perjalanan, abadikan setiap kenangan.
             <br>
             Mulai ceritakan kisah perjalananmu bersama DeliBoOm.
         </p>
-
         <a href="{{ route('register') }}" class="btn-register">
             Mulai Sekarang
         </a>
@@ -50,8 +45,6 @@
         <img src="{{ asset('assetsUser/img/tampilan-5.jpeg') }}">
         <img src="{{ asset('assetsUser/img/tampilan-6.jpeg') }}">
         <img src="{{ asset('assetsUser/img/tampilan-7.jpeg') }}">
-       
-    </section>
-    
+    </section>  
 </body>
 </html>

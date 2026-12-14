@@ -18,6 +18,7 @@
                 <i class="ti-user"></i>
             </div>
 
+            <!-- Mengambil data like milik user -->
             <div class="profile_info">
                 <h2>{{ auth()->user()->name }}</h2>
                 <p>{{ auth()->user()->email }}</p>

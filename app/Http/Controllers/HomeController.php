@@ -16,6 +16,7 @@ class HomeController extends Controller
         return view('user.beranda', compact('totalDiary', 'totalKategori', 'momenTersimpan'));
     }
 
+    // Membuat method beranda
     public function explore()
     // Mengirim data ke view
     {
